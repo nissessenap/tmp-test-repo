@@ -1,0 +1,14 @@
+# Compiled binaries
+/tmp-test-repo
+*.exe
+*.test
+*.out
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
