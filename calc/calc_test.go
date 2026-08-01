@@ -1,6 +1,9 @@
 package calc
 
-import "testing"
+import (
+	"reflect"
+	"testing"
+)
 
 func TestSum(t *testing.T) {
 	tests := []struct {
@@ -75,6 +78,40 @@ func TestMean(t *testing.T) {
 			}
 			if got != tt.want {
 				t.Errorf("Mean(%v) = %v, want %v", tt.nums, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestMedian(t *testing.T) {
+	tests := []struct {
+		name   string
+		nums   []int
+		want   float64
+		wantOK bool
+	}{
+		{name: "empty", nums: []int{}, want: 0, wantOK: false},
+		{name: "nil", nums: nil, want: 0, wantOK: false},
+		{name: "single", nums: []int{7}, want: 7, wantOK: true},
+		{name: "odd unsorted", nums: []int{3, 1, 2}, want: 2, wantOK: true},
+		{name: "even unsorted fractional", nums: []int{4, 1, 3, 2}, want: 2.5, wantOK: true},
+		{name: "even two elements fractional", nums: []int{1, 2}, want: 1.5, wantOK: true},
+		{name: "negatives", nums: []int{-5, -1, -3}, want: -3, wantOK: true},
+		{name: "duplicates", nums: []int{2, 2, 2, 2}, want: 2, wantOK: true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			input := append([]int(nil), tt.nums...)
+			got, ok := Median(tt.nums)
+			if ok != tt.wantOK {
+				t.Fatalf("Median(%v) ok = %v, want %v", tt.nums, ok, tt.wantOK)
+			}
+			if got != tt.want {
+				t.Errorf("Median(%v) = %v, want %v", tt.nums, got, tt.want)
+			}
+			if tt.nums != nil && !reflect.DeepEqual(tt.nums, input) {
+				t.Errorf("Median mutated input: got %v, want %v", tt.nums, input)
 			}
 		})
 	}

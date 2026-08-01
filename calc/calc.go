@@ -1,6 +1,8 @@
 // Package calc provides small, pure arithmetic helpers.
 package calc
 
+import "slices"
+
 // Sum returns the sum of all numbers. The sum of an empty slice is 0.
 func Sum(nums []int) int {
 	total := 0
@@ -32,4 +34,19 @@ func Mean(nums []int) (float64, bool) {
 		return 0, false
 	}
 	return float64(Sum(nums)) / float64(len(nums)), true
+}
+
+// Median returns the median of nums. The second return value is false
+// when nums is empty, in which case the first return value is 0.
+func Median(nums []int) (float64, bool) {
+	if len(nums) == 0 {
+		return 0, false
+	}
+	sorted := slices.Clone(nums)
+	slices.Sort(sorted)
+	mid := len(sorted) / 2
+	if len(sorted)%2 == 1 {
+		return float64(sorted[mid]), true
+	}
+	return float64(sorted[mid-1]+sorted[mid]) / 2, true
 }
