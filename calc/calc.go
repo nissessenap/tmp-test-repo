@@ -48,5 +48,5 @@ func Median(nums []int) (float64, bool) {
 	if len(sorted)%2 == 1 {
 		return float64(sorted[mid]), true
 	}
-	return float64(sorted[mid-1]+sorted[mid]) / 2, true
+	return (float64(sorted[mid-1]) + float64(sorted[mid])) / 2, true
 }
