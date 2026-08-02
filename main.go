@@ -19,4 +19,8 @@ func main() {
 	if mean, ok := calc.Mean(nums); ok {
 		fmt.Printf("mean: %.2f\n", mean)
 	}
+
+	if summary, ok := calc.Summarize(nums); ok {
+		fmt.Printf("summary: %+v\n", summary)
+	}
 }
