@@ -1,7 +1,7 @@
 // Package calc provides small, pure arithmetic helpers.
 package calc
 
-import "sort"
+import "slices"
 
 // Sum returns the sum of all numbers. The sum of an empty slice is 0.
 func Sum(nums []int) int {
@@ -18,13 +18,7 @@ func Min(nums []int) (int, bool) {
 	if len(nums) == 0 {
 		return 0, false
 	}
-	min := nums[0]
-	for _, n := range nums[1:] {
-		if n < min {
-			min = n
-		}
-	}
-	return min, true
+	return slices.Min(nums), true
 }
 
 // Max returns the largest number in nums. The second return value is false
@@ -59,8 +53,8 @@ func Median(nums []int) (float64, bool) {
 	if len(nums) == 0 {
 		return 0, false
 	}
-	sorted := append([]int(nil), nums...)
-	sort.Ints(sorted)
+	sorted := slices.Clone(nums)
+	slices.Sort(sorted)
 
 	mid := len(sorted) / 2
 	if len(sorted)%2 == 1 {
