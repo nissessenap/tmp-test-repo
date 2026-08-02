@@ -63,8 +63,7 @@ func Median(nums []int) (float64, bool) {
 	return float64(sorted[mid-1]+sorted[mid]) / 2, true
 }
 
-// Summary reports basic descriptive statistics for a slice of ints. Add a
-// field here and populate it in Summarize to extend the set of statistics.
+// Summary reports basic descriptive statistics for a slice of ints.
 type Summary struct {
 	Count  int
 	Sum    int

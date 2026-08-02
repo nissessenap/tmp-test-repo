@@ -122,7 +122,6 @@ func TestMedian(t *testing.T) {
 		{name: "odd unsorted", nums: []int{3, 1, 2}, want: 2, wantOK: true},
 		{name: "even sorted", nums: []int{1, 2, 3, 4}, want: 2.5, wantOK: true},
 		{name: "even unsorted", nums: []int{4, 1, 3, 2}, want: 2.5, wantOK: true},
-		{name: "does not mutate input", nums: []int{3, 1, 2}, want: 2, wantOK: true},
 	}
 
 	for _, tt := range tests {
