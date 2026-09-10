@@ -52,6 +52,34 @@ func TestMax(t *testing.T) {
 	}
 }
 
+func TestMin(t *testing.T) {
+	tests := []struct {
+		name   string
+		nums   []int
+		want   int
+		wantOK bool
+	}{
+		{name: "empty", nums: []int{}, want: 0, wantOK: false},
+		{name: "nil", nums: nil, want: 0, wantOK: false},
+		{name: "single", nums: []int{7}, want: 7, wantOK: true},
+		{name: "first is smallest", nums: []int{1, 3, 9}, want: 1, wantOK: true},
+		{name: "last is smallest", nums: []int{9, 3, 1}, want: 1, wantOK: true},
+		{name: "all negative", nums: []int{-4, -9, -1}, want: -9, wantOK: true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, ok := Min(tt.nums)
+			if ok != tt.wantOK {
+				t.Fatalf("Min(%v) ok = %v, want %v", tt.nums, ok, tt.wantOK)
+			}
+			if got != tt.want {
+				t.Errorf("Min(%v) = %d, want %d", tt.nums, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestMean(t *testing.T) {
 	tests := []struct {
 		name   string

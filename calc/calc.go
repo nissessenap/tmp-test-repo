@@ -25,6 +25,21 @@ func Max(nums []int) (int, bool) {
 	return max, true
 }
 
+// Min returns the smallest number in nums. The second return value is false
+// when nums is empty, in which case the first return value is 0.
+func Min(nums []int) (int, bool) {
+	if len(nums) == 0 {
+		return 0, false
+	}
+	min := nums[0]
+	for _, n := range nums[1:] {
+		if n < min {
+			min = n
+		}
+	}
+	return min, true
+}
+
 // Mean returns the arithmetic mean of nums. The second return value is false
 // when nums is empty, in which case the first return value is 0.
 func Mean(nums []int) (float64, bool) {
